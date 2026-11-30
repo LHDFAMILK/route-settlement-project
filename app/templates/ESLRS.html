@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ESLRS PDF Viewer</title>
+</head>
+<body>
+    <h1>ESLRS PDF Viewer</h1>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    {% if not exhausted %}
+        <form method="post">
+            <input type="hidden" name="next_pdf_index" value="{{ next_pdf_index }}">
+            <input type="submit" value="Show Next PDF">
+        </form>
+    {% else %}
+        <p><a href="{{ url_for('ESLRS.index') }}">Start over</a></p>
+    {% endif %}
+
+    {% if selected_pdf %}
+        <h2>{{ selected_pdf }}</h2>
+        <iframe
+            src="{{ url_for('ESLRS.serve_pdf', filename=selected_pdf) }}"
+            title="PDF viewer"
+            width="100%"
+            height="800">
+        </iframe>
+    {% endif %}
+</body>
+</html>
